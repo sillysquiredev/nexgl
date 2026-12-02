@@ -10,14 +10,19 @@ Audio::Audio(const std::string& path, bool predecode)
     this->audio = MIX_LoadAudio(mixer, path.c_str(), predecode);
     if (!this->audio)
     {
-        SDL_Log("%s[EROR] Could not load Audio at path %s: (%s).%s\n", TTY_RED, path.c_str(), SDL_GetError(), TTY_RESET);
+        SDL_Log(
+            "%s[EROR] Could not load Audio at path %s: (%s).%s\n", TTY_RED, path.c_str(), SDL_GetError(), TTY_RESET);
         return;
     }
 
     this->track = MIX_CreateTrack(mixer);
     if (!this->track)
     {
-        SDL_Log("%s[EROR] Could not create track for Audio at path %s: (%s).%s\n", TTY_RED, path.c_str(), SDL_GetError(), TTY_RESET);
+        SDL_Log("%s[EROR] Could not create track for Audio at path %s: (%s).%s\n",
+            TTY_RED,
+            path.c_str(),
+            SDL_GetError(),
+            TTY_RESET);
         return;
     }
 

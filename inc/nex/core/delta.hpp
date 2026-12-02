@@ -20,9 +20,7 @@ namespace NEX::Core
     };
 
     struct IAppState
-    {
-        bool running = true;
-    };
+    { bool running = true; };
 
     const auto RUN_MAIN_LOOP = [](bool loop_function(double time, void* userdata), IAppState* userdata)
     {

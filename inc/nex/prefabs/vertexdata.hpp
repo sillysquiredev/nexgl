@@ -3,7 +3,5 @@
 namespace NEX::Prefabs
 {
     struct VertexData
-    {
-        float x, y, u, v;
-    };
+    { float x, y, u, v; };
 }; // namespace NEX::Prefabs

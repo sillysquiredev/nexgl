@@ -7,7 +7,7 @@ if(NOT EXISTS "${STB_DEST}")
     message(STATUS "Downloading external stb_image.h to ${STB_DEST}.")
     file(
         DOWNLOAD "https://raw.githubusercontent.com/nothings/stb/master/stb_image.h" "${STB_DEST}"
-        EXPECTED_MD5 "27932e6fb3a2f26aee2fc33f2cb4e696"
+        EXPECTED_MD5 "3ebd0f3dfdde62e4d2bc02de94475d18"
         SHOW_PROGRESS
     )
 else()

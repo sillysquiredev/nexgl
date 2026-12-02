@@ -48,7 +48,8 @@ inline void gen_and_upload_vertices(MTSDF::Text& self)
         quad.w *= self.s * self.s_x;
         quad.h *= self.s * self.s_y;
 
-        // DO not send whitespaces. They must update the cursor but do not generate triangles for them.
+        // DO not send whitespaces. They must update the cursor but do not
+        // generate triangles for them.
         if (!std::isspace(c))
         {
             const float X1 = pen_x + quad.x;
@@ -85,14 +86,20 @@ MTSDF::Text::~Text()
 }
 
 SDL_FRect MTSDF::Text::get_bounding_box(void)
-{ return SDL_FRect{.x = this->box.x, .y = this->box.y, .w = this->box.w - this->box.x, .h = this->box.h - this->box.y}; }
+{
+    return SDL_FRect{
+        .x = this->box.x, .y = this->box.y, .w = this->box.w - this->box.x, .h = this->box.h - this->box.y};
+}
 
 void MTSDF::Text::draw(std::unique_ptr<Shader>& shader)
 {
     shader->use();
     shader->set_uniform("u_texture", 0);
-    glUniform4f(glGetUniformLocation(shader->id, "u_color"), this->color.r / 255.0, this->color.g / 255.0, this->color.b / 255.0,
-                this->color.a / 255.0);
+    glUniform4f(glGetUniformLocation(shader->id, "u_color"),
+        this->color.r / 255.0,
+        this->color.g / 255.0,
+        this->color.b / 255.0,
+        this->color.a / 255.0);
 
     this->font->texture->activate(GL_TEXTURE0);
 

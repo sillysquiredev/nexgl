@@ -3,7 +3,5 @@
 namespace NEX::Core
 {
     struct IAsset
-    {
-        virtual ~IAsset() = default;
-    };
+    { virtual ~IAsset() = default; };
 }; // namespace NEX::Core

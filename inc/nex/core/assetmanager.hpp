@@ -16,7 +16,8 @@ namespace NEX::Core
     {
         AssetManager() = delete;
 
-        template <typename T, typename... Args> static std::shared_ptr<T> ensure_loaded(const std::string& key, Args&&... args)
+        template <typename T, typename... Args>
+        static std::shared_ptr<T> ensure_loaded(const std::string& key, Args&&... args)
         {
             std::lock_guard<std::recursive_mutex> lock(mutex());
 
