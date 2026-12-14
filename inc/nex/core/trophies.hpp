@@ -17,9 +17,9 @@ namespace NEX::Core
         static void unlock(uint32_t id);
 
       private:
+#ifdef __psp2__
         bool m_ready = false;
 
-#ifdef __psp2__
         struct UnlockState
         { uint32_t unk[4]{}; };
 
