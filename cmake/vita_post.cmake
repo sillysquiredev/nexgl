@@ -17,6 +17,10 @@ target_link_libraries(
         SceGxm_stub
         SceAppMgr_stub
         SceCommonDialog_stub
+        SceNpCommon_stub
+        SceNpManager_stub
+        SceNpTrophy_stub
+        SceSysmodule_stub
         SceAudioIn_stub
         SceAudio_stub
         SceHid_stub

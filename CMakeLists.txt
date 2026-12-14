@@ -9,7 +9,7 @@ if(NEX_BUILD_PLATFORM MATCHES "VITA")
     include("cmake/vita_pre.cmake")
 endif()
 
-project(nex)
+project(nex LANGUAGES C CXX)
 add_library(
     ${PROJECT_NAME}
     STATIC
@@ -19,6 +19,7 @@ add_library(
         "src/core/delta.cpp"
         "src/core/assetmanager.cpp"
         "src/core/inputmanager.cpp"
+        "src/core/trophies.cpp"
         "src/gl/defines.cpp"
         "src/gl/window.cpp"
         "src/gl/mtsdf/font.cpp"
