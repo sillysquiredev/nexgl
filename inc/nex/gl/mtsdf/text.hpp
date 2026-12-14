@@ -3,6 +3,7 @@
 #include "../assets/shader.hpp"
 #include "font.hpp"
 
+#include <SDL3/SDL_rect.h>
 #include <memory>
 #include <string>
 #include <vector>
@@ -14,9 +15,8 @@ namespace NEX::GL::MTSDF
         std::shared_ptr<Font> font;
         std::string text;
         SDL_FRect box = {0.0f, 0.0f, 0.0f, 0.0f};
-        float x = 0.0f, y = 0.0f;
-        float o_x = 0.0f, o_y = 0.0f;
-        float s_x = 1.0f, s_y = 1.0f, s = 1.0f;
+        SDL_FPoint pos = {0.0f, 0.0f}, off = {0.0f, 0.0f}, scale = {1.0f, 1.0f};
+        float size = 1.0f;
         SDL_Color color = {255, 255, 255, 255};
 
         GLuint vbo = 0;

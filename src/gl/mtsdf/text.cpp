@@ -14,21 +14,21 @@ inline void gen_and_upload_vertices(MTSDF::Text& self)
         if (it == self.font->glyphs.end())
             continue;
 
-        t_c_w += self.s * it->second.advance * self.s_x;
+        t_c_w += self.size * it->second.advance * self.scale.x;
         if (c == '\n')
             lines++, t_w = (t_c_w > t_w) ? t_c_w : t_w, t_c_w = 0;
     }
     t_w = (t_c_w > t_w) ? t_c_w : t_w;
-    t_h = self.s * lines * self.s_y;
+    t_h = self.size * lines * self.scale.y;
 
-    float pen_x = self.x + t_w * self.o_x;
-    float pen_y = self.y + t_h * self.o_y;
+    float pen_x = self.pos.x + t_w * self.off.x;
+    float pen_y = self.pos.y + t_h * self.off.y;
 
     for (char c : self.text)
     {
         if (c == '\n')
         {
-            pen_x = self.x + t_w * self.o_x, pen_y -= self.s * self.s_y;
+            pen_x = self.pos.x + t_w * self.off.x, pen_y -= self.size * self.scale.y;
             continue;
         }
 
@@ -43,10 +43,10 @@ inline void gen_and_upload_vertices(MTSDF::Text& self)
         float& v1 = atlas.h;
 
         SDL_FRect quad = it->second.quad;
-        quad.x *= self.s * self.s_x;
-        quad.y *= self.s * self.s_y;
-        quad.w *= self.s * self.s_x;
-        quad.h *= self.s * self.s_y;
+        quad.x *= self.size * self.scale.x;
+        quad.y *= self.size * self.scale.y;
+        quad.w *= self.size * self.scale.x;
+        quad.h *= self.size * self.scale.y;
 
         // DO not send whitespaces. They must update the cursor but do not
         // generate triangles for them.
@@ -69,7 +69,7 @@ inline void gen_and_upload_vertices(MTSDF::Text& self)
             // clang-format on
         }
 
-        pen_x += self.s * it->second.advance * self.s_x;
+        pen_x += self.size * it->second.advance * self.scale.x;
     }
 
     glBindBuffer(GL_ARRAY_BUFFER, self.vbo);
@@ -103,7 +103,8 @@ void MTSDF::Text::draw(std::unique_ptr<Shader>& shader)
 
     this->font->texture->activate(GL_TEXTURE0);
 
-    gen_and_upload_vertices(*this); // TODO: let's not do this every frame.
+    // TODO: don't do it every frame
+    gen_and_upload_vertices(*this);
 
     auto a_position = glGetAttribLocation(shader->id, "a_position");
     glEnableVertexAttribArray(a_position);

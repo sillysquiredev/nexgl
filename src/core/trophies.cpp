@@ -83,8 +83,7 @@ namespace NEX::Core
             constexpr int ADVANCE = 6 * SCALE;
 
             int length = 0;
-            while (text[length] != '\0')
-                ++length;
+            while (text[length] != '\0') ++length;
 
             int x = (width - (length * ADVANCE - SCALE)) / 2;
             for (int i = 0; i < length; ++i, x += ADVANCE)
